@@ -1,7 +1,7 @@
 {
   "name": "model-pilot-button",
-  "version": "1.0.0",
-  "description": "Shows a button when a chat gets long. One press makes the chat light again and keeps your place, without using a model.",
+  "version": "1.1.0",
+  "description": "Shows a button when a chat gets long. One press makes the chat light again and keeps your place, without using a model. Also lets Claude pick the cheapest suitable model for its helpers and new sessions.",
   "license": "MIT",
   "types": "./types/index.d.ts"
 }

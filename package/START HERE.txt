@@ -34,6 +34,10 @@ Chat got long and expensive?
       Press "Always" once and it does this by itself from then on.
    Codex: send the word  fresh  (needs step 4). A new chat opens, ready to go. Press Return.
    Normal chats: type  @model pilot fresh  in ChatGPT, or  /model-pilot fresh  in Claude, and click the link it gives you.
+      Claude shows a caution above text filled in by a link. That is normal: check it is your text, then send.
+
+Claude Code also picks the right model by itself when it starts a helper or a new session.
+   Nothing to do. A model you name always wins. To stop it, type  /auto-pick off  .
 
 What a fresh start keeps: your requests, the latest messages, the plan and the list of changed files.
 What it doesn't: pictures and files it had already read. Attach those again if they still matter.

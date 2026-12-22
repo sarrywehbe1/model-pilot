@@ -9,6 +9,10 @@ t('The login is still broken, find the root cause',4);t('Delete duplicate rows i
 t('Write a birthday message',1,{goal:'save'});t('Write a birthday message',3,{goal:'best'});t('Review my contract',3,{goal:'save'});
 t('Write a birthday message',4,{goal:'best',failed:true});t('Rename this file',5,{goal:'best',failed:true,costly:true});
 const e=pick({...guess('Refactor this module, the tests must pass')},data);if(e.claude.effort!=='low'){bad++;console.log('FAIL effort drop',e.claude)}
+// The auto-pick rule in the Claude Code mod has to name the same models as models.json.
+const rule=require('fs').readFileSync(__dirname+'/../button/hooks/register.tsx','utf8').match(/const PICK = `([\s\S]*?)`\nconst/)[1];
+for(const l of data.levels.filter(x=>x.id>=1&&x.id<=3)){const[m,e]=l.claude,id=data.ids[m],a=m.split(' ')[0].toLowerCase();if(!rule.includes(`${a} (${id}), ${e}`)){bad++;console.log('FAIL auto-pick rule is out of date for',m,e)}}
+{const[m,e]=data.levels.find(x=>x.id===4).claude;if(!rule.includes(`Both demanding and costly: ${m.split(' ')[0].toLowerCase()}, ${e}`)){bad++;console.log('FAIL auto-pick rule is out of date for',m,e)}}
 if(guess('Build me an app that tracks my water').check){bad++;console.log('FAIL build is not a check')}
 for(const l of data.levels)for(const k of['claude','chatgpt','codex'])if(!(l[k][0] in data.use)){bad++;console.log('FAIL no rate',l[k][0])}
 process.exit(bad?1:0);

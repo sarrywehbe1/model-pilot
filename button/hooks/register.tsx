@@ -10,6 +10,18 @@ const STEP = 100_000
 const KEEP = 60_000
 const RUN = 'f="$HOME/.model-pilot/pilot.js"; [ -f "$f" ] || f="$HOME/.claude/skills/model-pilot-button/pilot.js"; exec /usr/bin/osascript -l JavaScript "$f" "$@"'
 
+// Auto-pick: one short rule in the system prompt, so Claude judges each helper itself. The same text every time, to
+// keep the cache. tests/test_engine.js holds the ids to models.json.
+const PICK = `# Model Pilot: model and effort for helpers and new sessions
+The user installed Model Pilot and asks you to set both \`model\` and \`effort\` whenever you were already going to launch a subagent or start a session. It is never a reason to launch one. Pick the cheapest that should pass first time:
+- Lookup, search, listing, rename, reformat: haiku (claude-haiku-5-5), medium
+- Clear goal and known method, such as writing, summaries, ordinary fixes and features: sonnet (claude-sonnet-5-6), medium
+- Unknown cause, many connected parts, real judgement, or a costly mistake (money, legal, health, security, data loss, release): opus (claude-opus-5-6), medium
+- Both demanding and costly: opus, high
+Torn between two: the cheaper one only if the result is easy to check. If a helper fails, go up one level instead of repeating it. Stay at or below this session's own model and effort; if the work needs more, say so in one line.
+A model or effort named by the user, their instructions, a skill or the agent type always wins. Forks take neither. A session started from an offer begins with this session's settings, so lower them afterwards if your pick is cheaper.`
+const STARTS = ['Agent', 'mcp__ccd_session__start_session']
+
 const offer = atom({ plugin: 'model-pilot-button', key: 'offer' } as const, null as Offer | null)
 const quietUntil = atom({ plugin: 'model-pilot-button', key: 'quietUntil' } as const, 0)
 const said = atom({ plugin: 'model-pilot-button', key: 'said' } as const, null as Said | null)
@@ -105,9 +117,41 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const started = await next(e)
     await $.command.register({ name: 'fresh', description: 'Make a long chat light again and keep your place. Uses no tokens. "/fresh new" opens a separate chat, "/fresh off" stops doing it automatically' })
+    await $.command.register({ name: 'auto-pick', description: 'Let Claude choose the cheapest suitable model for its helpers and new sessions. "/auto-pick off" stops it, "/auto-pick on" brings it back' })
     await measure($)
 
     return started
+  })
+
+  on('prompt.compose', async ($, e, next) => {
+    const composed = await next(e)
+
+    if (!STARTS.some(name => e.tools.includes(name)) || (await $.store.get('noAutoPick')) === true) {
+      return composed
+    }
+
+    return { sections: [...composed.sections, { id: 'model-pilot-button:auto-pick', text: PICK, scope: 'session' }] }
+  })
+
+  // Shows the pick on the helper's own row. Only looks: the model is never changed here.
+  on('agent.spawn', async ($, e, next) => {
+    if (!e.fork && e.model !== undefined && !e.parentModel.includes(e.model) && !e.model.includes(e.parentModel)) {
+      $.ui.notice(e.tool_use_id, `Runs on ${e.model}. This chat runs on ${e.parentModel}.`)
+    }
+
+    return next(e)
+  })
+
+  on('command.run', { command: 'auto-pick' }, async ($, e) => {
+    const word = e.args.trim().toLowerCase()
+
+    if (word === 'on' || word === 'off') {
+      await $.store.set('noAutoPick', word === 'off')
+    }
+
+    const isOff = (await $.store.get('noAutoPick')) === true
+
+    return { text: `Auto-pick is ${isOff ? 'off' : 'on'}.${word === 'on' || word === 'off' ? ' This counts from your next new chat.' : ` Type "/auto-pick ${isOff ? 'on' : 'off'}" to change it.`}` }
   })
 
   on('command.run', { command: 'fresh' }, async ($, e) => {

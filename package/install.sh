@@ -16,7 +16,7 @@ cp "$here/pilot.js" "$here/setup.js" "$home/"
 for d in .claude .agents; do old="$HOME/$d/skills/model-pilot"; if [ -e "$old" ] && ! grep -q 'Picks the cheapest model and reasoning effort' "$old/SKILL.md" 2>/dev/null; then mkdir -p "$home/replaced"; mv "$old" "$home/replaced/$(date +%Y%m%d-%H%M%S)$d"; echo "– You had another skill called model-pilot. It is now in $home/replaced"; fi; done
 for d in .claude .agents; do rm -rf "$HOME/$d/skills/model-pilot"; cp -R "$here/model-pilot" "$HOME/$d/skills/"; done
 rm -rf "$HOME/.claude/skills/model-pilot-button"; cp -R "$here/model-pilot-button" "$HOME/.claude/skills/"
-echo "✓ Claude Code: /model-pilot, plus a button when a chat gets long"
+echo "✓ Claude Code: /model-pilot, a button when a chat gets long, and the right model for helpers by itself"
 if [ -d "$HOME/.codex" ]; then /usr/bin/osascript -l JavaScript "$home/setup.js" on; echo "✓ Codex: @model-pilot, plus a note when a chat gets long"; else echo "– Codex isn't set up on this Mac yet. Open it once, then run this again."; fi
 cat <<'T'
 

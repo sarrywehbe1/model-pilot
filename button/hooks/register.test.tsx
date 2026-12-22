@@ -7,13 +7,13 @@ const text = (role: string, words: string, more = {}) => ({ role, text: words, t
 const LONG_WORK = [text('user', 'old request'), text('assistant', 'x'.repeat(70000)), text('user', 'latest request'), text('assistant', 'latest reply')]
 
 function engine(app: any, on: any, { tokens, isWarm = true, exitCode = 0, always = false, messages = LONG_WORK }: Setup) {
-  const seen = { argv: [] as string[], runs: 0, handed: '', always, core: 0 }
+  const seen = { argv: [] as string[], runs: 0, handed: '', always, core: 0, noPick: false }
   on('command.register', () => ({ value: { command: 'fresh' } }))
   on('session.start', (_: any, e: any) => ({ cwd: e.cwd }))
   on('session.id', () => ({ value: 'abc-123' }))
   on('session.usage', () => ({ value: { startedAt: 0, context: { tokens, window: 400000 }, rateLimits: [], promptCache: { isWarm, ttl: '1h' } } }))
-  on('store.get', () => ({ value: seen.always }))
-  on('store.set', (_: any, e: any) => { if (e.key === 'handed') seen.handed = e.value; else seen.always = e.value; return { value: { isSet: true } } })
+  on('store.get', (_: any, e: any) => ({ value: e.key === 'noAutoPick' ? seen.noPick : seen.always }))
+  on('store.set', (_: any, e: any) => { if (e.key === 'noAutoPick') seen.noPick = e.value; else if (e.key === 'handed') seen.handed = e.value; else seen.always = e.value; return { value: { isSet: true } } })
   on('process.run', (_: any, e: any) => { seen.argv = e.argv; seen.runs += 1; return { value: { exitCode, stdout: JSON.stringify({ text: 'NOTE' }), stderr: exitCode ? 'x\nchat log not found' : '' } } })
   on('session.compact', (_: any, e: any) => { seen.core += 1; return { messages: e.messages } })
   // Stands for the app: /compact raises the compaction itself.
@@ -122,4 +122,41 @@ test('a last exchange too big to keep is carried by the note alone', async ($, o
   expect(seen.handed).toBe('NOTE')
   expect(seen.argv[seen.argv.length - 1]).toBe('0')
   await ui.unmount()
+})
+
+const ENGINE = { sections: [{ id: 'intro', text: 'engine', scope: 'shared' }] }
+const compose = async ($: any, tools: string[]) => (await $.prompt.compose({ model: 'claude-opus-5-6', promptModel: 'claude-opus-5-6', surfaces: ['desktop'], tools, outputStyle: null, traits: [] })).sections.map((one: any) => one.id).join('|')
+
+test('the pick rule is there only when helpers or sessions can be started', async ($, on) => {
+  engine($, on, { tokens: 1000 })
+  on('prompt.compose', () => ENGINE)
+  expect(await compose($, ['Read', 'Agent'])).toBe('intro|model-pilot-button:auto-pick')
+  expect(await compose($, ['mcp__ccd_session__start_session'])).toBe('intro|model-pilot-button:auto-pick')
+  expect(await compose($, ['Read', 'Edit'])).toBe('intro')
+})
+
+test('auto-pick can be turned off and on', async ($, on) => {
+  engine($, on, { tokens: 1000 })
+  on('prompt.compose', () => ENGINE)
+  const say = async (args: string) => (await ($ as any).command.run({ command: 'auto-pick', args })).text
+  expect(await say('off')).toBe('Auto-pick is off. This counts from your next new chat.')
+  expect(await compose($, ['Agent'])).toBe('intro')
+  expect(await say('')).toBe('Auto-pick is off. Type "/auto-pick on" to change it.')
+  expect(await say('on')).toMatch(/is on/)
+  expect(await compose($, ['Agent'])).toBe('intro|model-pilot-button:auto-pick')
+})
+
+test('a helper on another model says so on its row, and is never changed', async ($, on) => {
+  engine($, on, { tokens: 1000 })
+  const notes: string[] = []
+  const models: any[] = []
+  on('ui.notice', (_: any, e: any) => { notes.push(e.text); return { value: undefined } })
+  on('agent.spawn', (_: any, e: any) => { models.push(e.model); return { model: e.model ?? e.parentModel, agentId: 'a1' } })
+  const spawn = (model?: string, fork = false) => ($ as any).agent.spawn({ tool_use_id: 't1', prompt: 'x', description: 'x', subagentType: 'general-purpose', provider: { plugin: 'engine', tier: 'core' }, parentModel: 'claude-opus-5-6', background: false, fork, ...(model ? { model } : {}) })
+  await spawn('haiku')
+  await spawn('opus')
+  await spawn()
+  await spawn('haiku', true)
+  expect(notes.join('|')).toBe('Runs on haiku. This chat runs on claude-opus-5-6.')
+  expect(models.join('|')).toBe('haiku|opus||haiku')
 })
