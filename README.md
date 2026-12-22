@@ -56,6 +56,7 @@ That is one easy task, so treat it as an example. Harder work still needs the bi
 - **Dates:** models and rates were last checked on the date in [models.json](models.json). The page warns you when that is more than 60 days ago.
 - **Estimates:** ChatGPT rates are official plan rates. Claude does not publish plan rates, so those come from its API prices.
 - **Privacy:** nothing is sent anywhere by Model Pilot. Fresh start notes are saved in `~/.model-pilot/handoffs` on your own Mac, with common key and password patterns removed.
+- **Auto-pick is new.** Tests show that Claude Code receives the rule and that a pick is obeyed. How much usage it saves has not been measured yet. `python3 tools/helper_models.py` shows what your own helpers ran on.
 - **Links that fill in text:** claude.ai shows a caution above any text filled in by a link. That is normal. Check that it is your own text, then send it.
 - **Tested with** Claude Code 2.1.354 on macOS. The button needs a version that supports mods.
 - Independent project, not affiliated with or endorsed by Anthropic or OpenAI.
