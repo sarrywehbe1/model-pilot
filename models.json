@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-22",
+  "sources": {
+    "claude": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "chatgpt": "https://developers.openai.com/codex/pricing",
+    "quality": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  },
+  "note": "use = usage per token compared with that app's everyday model (Sonnet or Sol = 1). ChatGPT values are official plan credit rates. Claude values are API prices, used as an estimate because Anthropic does not publish plan rates.",
+  "levels": [
+    {"id": 0, "name": "Quick",     "claude": ["Haiku 5.5", "medium"],  "chatgpt": ["Instant", ""],              "codex": ["GPT-6 Luna", "low"]},
+    {"id": 1, "name": "Simple", "task": "Look something up, reformat, rename, short translation", "claude": ["Haiku 5.5", "medium"],  "chatgpt": ["Instant", ""],              "codex": ["GPT-6 Luna", "medium"]},
+    {"id": 2, "name": "Everyday", "task": "Normal writing, summaries, ordinary fixes and features", "claude": ["Sonnet 5.6", "medium"], "chatgpt": ["GPT-6.2 Sol", "medium"],    "codex": ["GPT-6.2 Sol", "medium"]},
+    {"id": 3, "name": "Demanding", "task": "Unknown cause, many connected parts, real judgement", "claude": ["Opus 5.6", "medium"],   "chatgpt": ["GPT-6.2 Sol", "high"],      "codex": ["GPT-6.2 Sol", "high"]},
+    {"id": 4, "name": "Critical", "task": "Demanding, and a mistake is costly or hard to undo", "claude": ["Opus 5.6", "high"],     "chatgpt": ["GPT-6.3 Astra", "medium"],  "codex": ["GPT-6.3 Astra", "medium"]},
+    {"id": 5, "name": "Last resort", "task": "The critical choice was tried and failed", "claude": ["Fable 5.2", "medium"], "chatgpt": ["GPT-6.3 Astra", "highest offered"], "codex": ["GPT-6.3 Astra", "high"]}
+  ],
+  "use": {"Haiku 5.5": 0.05, "Sonnet 5.6": 1, "Opus 5.6": 2, "Fable 5.2": 4, "Instant": 0, "GPT-6 Luna": 0.05, "GPT-6.1 Terra": 0.5, "GPT-6.2 Sol": 1, "GPT-6.3 Astra": 4},
+  "ids": {"Haiku 5.5": "claude-haiku-5-5", "Sonnet 5.6": "claude-sonnet-5-6", "Opus 5.6": "claude-opus-5-6", "Fable 5.2": "claude-fable-5-2", "GPT-6 Luna": "gpt-6-luna", "GPT-6.1 Terra": "gpt-6.1-terra", "GPT-6.2 Sol": "gpt-6.2-sol", "GPT-6.3 Astra": "gpt-6.3-astra"}
+}

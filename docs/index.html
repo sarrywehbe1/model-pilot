@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Which Claude or ChatGPT model should I use? | Model Pilot</title>
+<meta name="description" content="Free tool: type your task and see the cheapest Claude or ChatGPT model and effort that should still do it well, so your usage limit lasts longer. No sign-up.">
+<link rel="canonical" href="https://sarrywehbe1.github.io/model-pilot/"><meta property="og:type" content="website"><meta property="og:url" content="https://sarrywehbe1.github.io/model-pilot/"><meta property="og:title" content="Which Claude or ChatGPT model should I use?"><meta property="og:description" content="Type your task, see the cheapest model that should still do it well. Free, no sign-up."><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Model Pilot","url":"https://sarrywehbe1.github.io/model-pilot/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Picks the cheapest Claude or ChatGPT model and reasoning effort that should still do a task well."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c8a4c'/%3E%3Cpath d='M7 17l18-9-7 18-3-7z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f4;--card:#fff;--line:#e2e2de;--text:#1b1b1a;--dim:#6a6a66;--soft:#ecece8;--on:#fff;--green:#1c8a4c;--amber:#b06a00;--red:#c93a31;--blue:#2a6fdb}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--card:#202020;--line:#333;--text:#f1f1ef;--dim:#a2a29d;--soft:#2b2b2b;--on:#55555a;--green:#4cc27f;--amber:#eba63d;--red:#f2766d;--blue:#79aaf8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:680px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 48px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}.sub{color:var(--dim);margin:0 0 18px}
+textarea{width:100%;min-height:104px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;padding:14px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform .14s cubic-bezier(.3,1.6,.5,1),background .18s,color .18s,box-shadow .18s}
+button:active{transform:scale(.95)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{margin-top:16px}.label{font-size:13px;color:var(--dim);margin-bottom:6px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}.seg button{flex:1;min-height:44px;border-radius:10px;padding:4px 6px}
+.seg [aria-checked=true]{background:var(--on);font-weight:600;box-shadow:0 1px 3px #0003}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 14px;border-radius:22px;background:var(--soft)}
+.chips [aria-pressed=true]{background:var(--text);color:var(--bg);font-weight:600}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}@media(max-width:480px){.out{grid-template-columns:1fr}}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.app{font-size:13px;color:var(--dim)}
+.model{font-size:22px;font-weight:650;letter-spacing:-.01em}.effort{margin-bottom:12px}.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .35s cubic-bezier(.2,.8,.2,1),background .25s}.use{font-size:13px;margin-top:6px}.alt{font-size:13px;color:var(--dim);margin-top:8px}
+.tip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}.tip b{color:var(--amber)}
+.copy{width:100%;min-height:50px;margin-top:14px;border-radius:14px;background:var(--text);color:var(--bg);font-weight:600}
+h2{font-size:20px;letter-spacing:-.01em;margin:44px 0 10px}h3{font-size:16px;margin:0 0 4px}.sec p{margin:0 0 12px}a{color:var(--blue)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.box p:last-child{margin-bottom:0}.box ol{margin:0;padding-left:20px}
+.cmp{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;font-size:14px;margin:12px 0}.cmp b{font-variant-numeric:tabular-nums}.cmp i{display:block;height:7px;border-radius:4px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500}@media(min-width:560px){td:not(:first-child){white-space:nowrap}}
+pre{margin:0 0 10px;padding:12px;border-radius:12px;background:var(--soft);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .14s cubic-bezier(.3,1.6,.5,1)}.btn:active{transform:scale(.95)}.small{font-size:13px;color:var(--dim)}
+details{border-bottom:1px solid var(--line)}summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:600}details p{margin:0 0 14px}
+.foot{font-size:13px;color:var(--dim);margin-top:18px}.pop{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{transform:scale(.97);opacity:.5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Which AI model should I use?</h1><p class="sub">Model Pilot picks the cheapest Claude or ChatGPT model that should still do your task properly.</p>
+<p class="small" style="margin:-10px 0 18px"><a href="#install">Use it inside Claude and ChatGPT</a></p>
+<textarea id="task" aria-label="Your task" placeholder="What do you want done?"></textarea>
+<div class="row"><div class="label">How hard is it?</div><div class="seg" role="radiogroup" aria-label="Difficulty" data-k="kind"><button role="radio" data-v="1">Simple</button><button role="radio" data-v="2">Everyday</button><button role="radio" data-v="3">Demanding</button></div></div>
+<div class="row"><div class="label">Tap what applies</div><div class="chips" id="chips"><button data-k="costly">A mistake is costly</button><button data-k="check">Easy to check</button><button data-k="failed">Already failed once</button><button data-k="long">My chat is long</button></div></div>
+<div class="row"><div class="label">Lean towards</div><div class="seg" role="radiogroup" aria-label="Lean" data-k="goal"><button role="radio" data-v="save">Saving</button><button role="radio" data-v="balanced">Balanced</button><button role="radio" data-v="best">Best</button></div></div>
+<div aria-live="polite"><div class="out"><section class="pick" id="claude"></section><section class="pick" id="chatgpt"></section></div><div class="tip" id="tip"></div></div>
+<button class="copy" id="copy">Copy my task with a quality check</button>
+<p class="foot" id="foot"></p>
+<section class="sec"><h2>Running out of your Claude or ChatGPT usage limit?</h2>
+<p>Three habits make it last longer.</p>
+<div class="box"><h3>1. New topic, new chat</h3><p>Every step re-reads the whole chat, so a long chat can cost more than a bigger model.</p></div>
+<div class="box"><h3>2. Start on the right model</h3><p>The same small coding task, run once on each Codex setup. All four passed every check.</p>
+<div class="cmp"><span>Astra, high</span><i style="width:100%;background:var(--red)"></i><b>5.24 credits</b><span>Sol, high</span><i style="width:27%;background:var(--amber)"></i><b>1.42</b><span>Sol, medium</span><i style="width:23%;background:var(--green)"></i><b>1.23</b><span>Luna, medium</span><i style="width:2%;background:var(--green)"></i><b>0.06</b></div>
+<p class="small">One easy task, one run each. Harder work still needs the bigger models.</p></div>
+<div class="box"><h3>3. Go up only when a real check fails</h3><p>Then go up one level and include what went wrong. Repeating the same level usually wastes the attempt.</p></div></section>
+<section class="sec"><h2>Which model for which task</h2><div class="wide"><table><thead><tr><th>Task</th><th>Claude</th><th>ChatGPT</th><th>Codex</th></tr></thead><tbody><tr><td><b>Simple</b><br>Look something up, reformat, rename, short translation</td><td>Haiku 5.5<br><span class="small">medium</span></td><td>Instant</td><td>GPT-6 Luna<br><span class="small">medium</span></td></tr><tr><td><b>Everyday</b><br>Normal writing, summaries, ordinary fixes and features</td><td>Sonnet 5.6<br><span class="small">medium</span></td><td>GPT-6.2 Sol<br><span class="small">medium</span></td><td>GPT-6.2 Sol<br><span class="small">medium</span></td></tr><tr><td><b>Demanding</b><br>Unknown cause, many connected parts, real judgement</td><td>Opus 5.6<br><span class="small">medium</span></td><td>GPT-6.2 Sol<br><span class="small">high</span></td><td>GPT-6.2 Sol<br><span class="small">high</span></td></tr><tr><td><b>Critical</b><br>Demanding, and a mistake is costly or hard to undo</td><td>Opus 5.6<br><span class="small">high</span></td><td>GPT-6.3 Astra<br><span class="small">medium</span></td><td>GPT-6.3 Astra<br><span class="small">medium</span></td></tr><tr><td><b>Last resort</b><br>The critical choice was tried and failed</td><td>Fable 5.2<br><span class="small">medium</span></td><td>GPT-6.3 Astra<br><span class="small">highest offered</span></td><td>GPT-6.3 Astra<br><span class="small">high</span></td></tr></tbody></table></div><p class="small" style="margin-top:10px">Checked 2026-12-22. If a model is missing from your list, use the newest one in the same family.</p></section>
+<section class="sec" id="install"><h2>Use it inside Claude and ChatGPT</h2>
+<div class="box"><h3>Normal chats, on any computer</h3><ol><li>Download the skill.</li><li>In <a href="https://chatgpt.com/skills">ChatGPT skills</a>, press Add, then Upload from your computer.</li><li>In <a href="https://claude.ai/customize/skills">Claude skills</a>, press +, Create skill, then Upload a skill.</li><li>Type <code>@model pilot</code> in ChatGPT or <code>/model-pilot</code> in Claude, then your task.</li></ol><p style="margin-top:12px"><a class="btn" href="https://github.com/sarrywehbe1/model-pilot/releases/latest/download/model-pilot-skill.zip">Download the skill</a></p><p class="small">Needs an account that can upload skills.</p></div>
+<div class="box"><h3>Claude Code and Codex, on a Mac</h3><p>Paste this into Terminal, or ask Claude Code to run it.</p><pre id="cmd">cd ~/Downloads &amp;&amp; curl -fLO https://github.com/sarrywehbe1/model-pilot/releases/latest/download/model-pilot-mac.zip &amp;&amp; unzip -oq model-pilot-mac.zip &amp;&amp; bash "Model Pilot/install.sh"</pre><button class="btn" id="cmdcopy">Copy</button>
+<p style="margin-top:12px">You also get <b>Fresh start, keep my place</b>: a button in Claude Code that makes a long chat light again without using your allowance. In a made-up test chat it went from 180,147 tokens to 603. In Codex, send the word <code>fresh</code>.</p><p class="small">It keeps your requests, the latest messages, the plan and the list of changed files. It drops pictures and files already read. The full chat stays saved.</p></div></section>
+<section class="sec"><h2>Questions</h2>
+<details><summary>Is it free?</summary><p>Yes. It is open source under the MIT license, with no account and no ads.</p></details>
+<details><summary>Does it see my chats or my text?</summary><p>No. What you type here stays in your browser. The Mac version works on your own Mac, and its notes stay in your home folder.</p></details>
+<details><summary>Does it switch the model for me?</summary><p>In Claude Code and Codex it can hand a long job to a better-suited model. In normal chats it tells you what to choose.</p></details>
+<details><summary>Does it work on Windows?</summary><p>This page and the skill do. The Fresh start button and the Codex note are for Mac only.</p></details>
+<details><summary>How sure are the numbers?</summary><p>ChatGPT rates are the official plan rates. Claude does not publish plan rates, so those are estimated from its API prices. The advice is a starting point, not a guarantee.</p></details></section>
+<p class="foot"><a href="https://github.com/sarrywehbe1/model-pilot">Source code</a> · <a href="https://github.com/sarrywehbe1/model-pilot/issues">Report a problem</a><br>Independent project, not affiliated with or endorsed by Anthropic or OpenAI.</p>
+</main>
+<script>
+const DATA={"checked": "2026-12-22", "sources": {"claude": "https://platform.claude.com/docs/en/about-claude/pricing", "chatgpt": "https://developers.openai.com/codex/pricing", "quality": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"}, "note": "use = usage per token compared with that app's everyday model (Sonnet or Sol = 1). ChatGPT values are official plan credit rates. Claude values are API prices, used as an estimate because Anthropic does not publish plan rates.", "levels": [{"id": 0, "name": "Quick", "claude": ["Haiku 5.5", "medium"], "chatgpt": ["Instant", ""], "codex": ["GPT-6 Luna", "low"]}, {"id": 1, "name": "Simple", "task": "Look something up, reformat, rename, short translation", "claude": ["Haiku 5.5", "medium"], "chatgpt": ["Instant", ""], "codex": ["GPT-6 Luna", "medium"]}, {"id": 2, "name": "Everyday", "task": "Normal writing, summaries, ordinary fixes and features", "claude": ["Sonnet 5.6", "medium"], "chatgpt": ["GPT-6.2 Sol", "medium"], "codex": ["GPT-6.2 Sol", "medium"]}, {"id": 3, "name": "Demanding", "task": "Unknown cause, many connected parts, real judgement", "claude": ["Opus 5.6", "medium"], "chatgpt": ["GPT-6.2 Sol", "high"], "codex": ["GPT-6.2 Sol", "high"]}, {"id": 4, "name": "Critical", "task": "Demanding, and a mistake is costly or hard to undo", "claude": ["Opus 5.6", "high"], "chatgpt": ["GPT-6.3 Astra", "medium"], "codex": ["GPT-6.3 Astra", "medium"]}, {"id": 5, "name": "Last resort", "task": "The critical choice was tried and failed", "claude": ["Fable 5.2", "medium"], "chatgpt": ["GPT-6.3 Astra", "highest offered"], "codex": ["GPT-6.3 Astra", "high"]}], "use": {"Haiku 5.5": 0.05, "Sonnet 5.6": 1, "Opus 5.6": 2, "Fable 5.2": 4, "Instant": 0, "GPT-6 Luna": 0.05, "GPT-6.1 Terra": 0.5, "GPT-6.2 Sol": 1, "GPT-6.3 Astra": 4}, "ids": {"Haiku 5.5": "claude-haiku-5-5", "Sonnet 5.6": "claude-sonnet-5-6", "Opus 5.6": "claude-opus-5-6", "Fable 5.2": "claude-fable-5-2", "GPT-6 Luna": "gpt-6-luna", "GPT-6.1 Terra": "gpt-6.1-terra", "GPT-6.2 Sol": "gpt-6.2-sol", "GPT-6.3 Astra": "gpt-6.3-astra"}};
+// Pure rules, shared by the page and the tests. guess() reads the words; pick() applies the same rules as SKILL.md.
+const WORDS = {
+  costly: /\b(legal|contract|lawsuit|tax(es)?|invoice|payments?|bank|visa|medical|medicine|dose|diagnos\w*|security|production|deploy|app store|publish|delete (all|every|my|the) (data|files?|photos|accounts?|database|backups?)|migrat\w*|database|investors?|court|insurance)\b/i,
+  failed: /\b(still (broken|not|doesn'?t|wrong|failing)|again|didn'?t work|not working|keeps? (failing|crashing|breaking)|third time|second time|tried (everything|already))\b/i,
+  check: /\b(test(s|ed)?|compiles?|exact(ly)?|count|spreadsheet|formula|calculate|convert|match(es)?|verify)\b/i,
+  hard: /\b(debug|root cause|investigat\w*|architect\w*|strateg\w*|redesign|refactor|whole (app|project|site|thing)|from scratch|business plan|build (me |us )?(an?|the) (\w+ )?(app|site|website|game|tool)|crash(es|ed|ing)?|race condition|complex|randomly|figure out why|find out why)\b/i,
+  // Everyday words that only mean a demanding task when two different ones appear together.
+  hint: /\b(why|design|compare|research|analy[sz]e|optimi[sz]e|plan|business|entire)\b/ig,
+  simple: /\b(rename|typo|spell\w*|reformat|format|translate|synonym|define|what (is|does|time)|when (is|was)|who (is|was)|convert|capital of|change the (text|colou?r|title)|bullet points?|shorten|fix (the )?grammar)\b/i,
+  best: /\b(best of the best|best possible|perfect|flawless|world.?class|top quality)\b/i
+};
+function guess(text) {
+  const t = (text || '').trim(), w = t.split(/\s+/).filter(Boolean).length, has = k => WORDS[k].test(t);
+  const hints = new Set((t.match(WORDS.hint) || []).map(x => x.toLowerCase())).size, hard = has('hard') || hints > 1 || w > 120, kind = !t ? 2 : hard ? 3 : has('simple') && w < 40 ? 1 : 2;
+  return { kind, costly: has('costly'), failed: has('failed'), check: has('check'), goal: has('best') ? 'best' : 'balanced' };
+}
+function pick(o, data) {
+  let l = o.kind;                                   // 1 simple, 2 everyday, 3 demanding
+  if (o.costly) l = l === 3 ? 4 : 3;
+  if (o.goal === 'best') l = Math.min(4, l + 1);
+  if (o.goal === 'save' && !o.costly) l = Math.max(1, l - 1);
+  if (o.failed) l = Math.min(5, l + 1);
+  const level = data.levels.find(x => x.id === l), lower = { high: 'medium', medium: 'low' };
+  const easy = o.check && !o.costly && !o.failed && o.goal !== 'best' && l >= 2;
+  const row = k => { const [model, effort] = level[k]; return { model, effort: easy && lower[effort] || effort, use: data.use[model], id: data.ids[model] || '' }; };
+  return { level: l, name: level.name, claude: row('claude'), chatgpt: row('chatgpt'), codex: row('codex'), fresh: !!o.long && !!o.newTopic };
+}
+if (typeof module !== 'undefined') module.exports = { guess, pick };
+
+const $=i=>document.getElementById(i),s={...guess(''),long:false,newTopic:true},touched=new Set();let last='';
+const buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+function card(id,app,p,alt){const top=4,c=p.use>=4?'var(--red)':p.use>=2?'var(--amber)':'var(--green)',w=Math.max(3,p.use/top*100),base=id==='claude'?'Sonnet':'Sol';
+  const use=p.use===0?'Does not use your allowance':p.use===1?'Everyday rate':p.use<1?'About '+Math.round(1/p.use)+'× lower rate than '+base:'About '+p.use+'× the rate of '+base;
+  $(id).innerHTML=`<div class="app">${app}</div><div class="model">${p.model}</div><div class="effort">${p.effort?p.effort[0].toUpperCase()+p.effort.slice(1)+' effort':'No effort setting'}</div><div class="bar"><i style="width:${w}%;background:${c}"></i></div><div class="use" style="color:${c}">${use}${p.effort==="high"?", and it thinks longer":""}</div>${alt?`<div class="alt">${alt}</div>`:''}`}
+function draw(){const r=pick(s,DATA);
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>{const on=String(s[g.dataset.k])===b.dataset.v;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}));
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',!!s[b.dataset.k]));
+  const same=r.chatgpt.model===r.codex.model;card('claude','Claude',r.claude);card('chatgpt',same?'ChatGPT and Codex':'ChatGPT',r.chatgpt,same?'':`In Codex: ${r.codex.model}, ${r.codex.effort}`);
+  $('tip').innerHTML=s.long?'<b>New topic? Start a fresh chat.</b> A long chat is re-read at every step. Same task? Stay, and keep the same model.':r.level===5?'<b>Send the failure too.</b> Paste what went wrong and what was tried, or it will fail the same way.':r.level===4?'<b>Check the result yourself.</b> No model is safe to trust blindly on something costly.':'Go up one level only if the result fails a real check. Don’t rerun the same level.';
+  const k=JSON.stringify([r.claude,r.chatgpt]);if(last&&k!==last)['claude','chatgpt'].forEach(i=>{$(i).classList.remove('pop');void $(i).offsetWidth;$(i).classList.add('pop')});last=k}
+$('task').oninput=e=>{const g=guess(e.target.value);for(const k in g)if(!touched.has(k))s[k]=g[k];if(!e.target.value)touched.clear();draw()};
+document.querySelectorAll('.seg').forEach(g=>{const set=b=>{const k=g.dataset.k;s[k]=k==='kind'?+b.dataset.v:b.dataset.v;touched.add(k);buzz();draw();b.focus()};g.onclick=e=>{const b=e.target.closest('button');if(b)set(b)};
+  g.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const a=[...g.children];set(a[(a.indexOf(document.activeElement)+d+a.length)%a.length])}});
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;s[b.dataset.k]=!s[b.dataset.k];touched.add(b.dataset.k);buzz();draw()};
+$('copy').onclick=async()=>{const t=$('task').value.trim(),b=$('copy');if(!t){$('task').focus();b.textContent='Write your task first';setTimeout(()=>b.textContent='Copy my task with a quality check',1600);return}
+  const text=t+'\n\nBefore you answer: decide what a correct, finished result must satisfy, check your work against it, and fix any problem you find. Tell me plainly about anything you could not check.';
+  let ok=true;try{await navigator.clipboard.writeText(text)}catch{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  buzz();b.textContent=ok?'Copied ✓':'Could not copy';setTimeout(()=>b.textContent='Copy my task with a quality check',1600)};
+const cc=$('cmdcopy');if(cc)cc.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('cmd').textContent)}catch{ok=false;getSelection().selectAllChildren($('cmd'))}buzz();cc.textContent=ok?'Copied ✓':'Press Cmd+C';setTimeout(()=>cc.textContent='Copy',1600)};
+const age=(Date.now()-new Date(DATA.checked))/864e5;$('foot').textContent=(age>60?'⚠ These models were last checked on '+DATA.checked+' and may be out of date. ':'Models checked '+DATA.checked+'. ')+'Rates are per token. ChatGPT figures are official plan rates; Claude figures are estimated from API prices. Your text stays on this device.';
+draw();
+</script></body></html>

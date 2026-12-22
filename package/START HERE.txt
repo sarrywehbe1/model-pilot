@@ -1,0 +1,49 @@
+MODEL PILOT
+Picks the right AI model for each task, and keeps long chats from eating your usage.
+
+
+INSTALL ON A MAC (about 2 minutes, once)
+
+1. Double-click model-pilot-mac.zip in your Downloads folder. A Model Pilot folder appears.
+
+2. Open Claude Code (it sets up Codex too) and paste this:
+
+   Run install.sh from the Model Pilot folder in my Downloads folder, then tell me what is left for me to do.
+
+   If it asks for permission, allow it. Codex can do this step too, but it asks more often.
+   Have neither? Open Terminal, type  bash  and a space, drag install.sh onto the window, press Return.
+
+3. Two web pages and a Finder window open by themselves. Drag model-pilot-skill.zip into each page:
+   ChatGPT: press Add, then Upload from your computer.
+   Claude: press +, then Create skill, then Upload a skill.
+   This makes it work in normal chats.
+
+4. In the ChatGPT app: open Settings, search for  hooks , open Hooks, then User config,
+   and press Trust next to Model Pilot.
+   This turns on the long-chat note in Codex.
+
+
+USING IT
+
+Not sure which model to pick?
+   Claude: type  /model-pilot  and your task.
+   ChatGPT or Codex: type  @model  , choose model pilot, then your task.
+
+Chat got long and expensive?
+   Claude Code: press "Fresh start, keep my place" when it appears. Same chat, just light again.
+      Press "Always" once and it does this by itself from then on.
+   Codex: send the word  fresh  (needs step 4). A new chat opens, ready to go. Press Return.
+   Normal chats: type  @model pilot fresh  in ChatGPT, or  /model-pilot fresh  in Claude, and click the link it gives you.
+
+What a fresh start keeps: your requests, the latest messages, the plan and the list of changed files.
+What it doesn't: pictures and files it had already read. Attach those again if they still matter.
+Your old chat stays saved.
+
+
+GOOD TO KNOW
+
+No install at all: double-click "Model Pilot.html", type your task and it shows what to pick. It works offline and uses no usage.
+On Windows: use that page, plus step 3 at chatgpt.com/skills and claude.ai/customize/skills.
+Remove it: run  bash install.sh --remove  from this folder, and delete the skill on the two web pages.
+New versions and problems: https://github.com/sarrywehbe1/model-pilot
+You need your own Claude and ChatGPT accounts. Not affiliated with Anthropic or OpenAI. Models were checked on 22 December 2026.
