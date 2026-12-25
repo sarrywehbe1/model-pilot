@@ -1,6 +1,9 @@
-"""Real Claude Code engine, made-up long chat, /fresh. No model call, no cost. Needs the button installed."""
+"""Real Claude Code engine, made-up long chat, /fresh. No model call, no cost. Needs the button installed.
+--second: the chat lives in another config folder, as with a second account's app."""
 import json,os,re,shutil,subprocess,sys,tempfile,time,uuid
-cwd=os.path.realpath(tempfile.mkdtemp(prefix='mp-live-')); sid=str(uuid.uuid4()); proj=os.path.expanduser('~/.claude/projects/'+re.sub(r'[^A-Za-z0-9]','-',cwd)); os.makedirs(proj)
+cwd=os.path.realpath(tempfile.mkdtemp(prefix='mp-live-')); sid=str(uuid.uuid4()); second=tempfile.mkdtemp(prefix='mp-config-') if '--second' in sys.argv else ''
+if second: os.symlink(os.path.expanduser('~/.claude/skills'),second+'/skills')
+proj=(second or os.path.expanduser('~/.claude'))+'/projects/'+re.sub(r'[^A-Za-z0-9]','-',cwd); os.makedirs(proj)
 turns=[('user','Pick a name for my sailing blog. Must include Harbour.'),('assistant','Harbour Light, Quiet Harbour, Harbour North. '+'filler '*12000),('user','I like number 3. Next the tagline, wait for me.'),('assistant','Harbour North it is. Ready when you are.')]
 par=None; L=[]
 for i,(r,t) in enumerate(turns):
@@ -10,6 +13,7 @@ for i,(r,t) in enumerate(turns):
     L.append(json.dumps(d)); par=u
 log=f'{proj}/{sid}.jsonl'; open(log,'w').write('\n'.join(L)+'\n')
 exe=os.environ.get('CLAUDE_CODE_EXECPATH') or shutil.which('claude'); env={k:v for k,v in os.environ.items() if not k.startswith('CLAUDE')}
+if second: env['CLAUDE_CONFIG_DIR']=second
 p=subprocess.Popen([exe,'-p','--resume',sid,'--input-format','stream-json','--output-format','stream-json','--verbose'],cwd=cwd,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
 def say(t): p.stdin.write(json.dumps({'type':'user','message':{'role':'user','content':t},'parent_tool_use_id':None,'session_id':sid})+'\n'); p.stdin.flush()
 import threading; threading.Timer(45,p.kill).start()
@@ -32,4 +36,4 @@ ok=[('chat got light',bool(meta) and meta['post_tokens']<3000<meta['pre_tokens']
 if '-v' in sys.argv: print(n2, [m['post_tokens'] for m in metas], 'AbovePrompt drawn', drawn)
 for n,x in ok: print('ok  ' if x else 'FAIL',n)
 print(meta and {k:meta[k] for k in('pre_tokens','post_tokens','duration_ms')})
-sys.stdout.flush(); shutil.rmtree(proj); shutil.rmtree(cwd); os._exit(0 if all(x for _,x in ok) else 1)
+sys.stdout.flush(); shutil.rmtree(proj); shutil.rmtree(cwd); shutil.rmtree(second,ignore_errors=True) if second else None; os._exit(0 if all(x for _,x in ok) else 1)

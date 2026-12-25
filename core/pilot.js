@@ -155,7 +155,23 @@ function findCodex(id) {
   }
   return '';
 }
-function findLog(id) { if (id.includes('/')) return id; if (!/^[\w-]+$/.test(id)) return ''; const root = home + '/.claude/projects'; for (const d of ObjC.deepUnwrap(FM.contentsOfDirectoryAtPathError(root, null)) || []) if (exists(`${root}/${d}/${id}.jsonl`)) return `${root}/${d}/${id}.jsonl`; return findCodex(id); }
+// Claude keeps chats in its config folder; a second account's app has its own, so that one is searched first.
+function findLog(id) {
+  if (id.includes('/')) return id; if (!/^[\w-]+$/.test(id)) return '';
+  for (const root of new Set([env('CLAUDE_CONFIG_DIR'), home + '/.claude'].filter(Boolean).map(d => d.replace(/\/+$/, '') + '/projects')))
+    for (const d of ObjC.deepUnwrap(FM.contentsOfDirectoryAtPathError(root, null)) || []) if (exists(`${root}/${d}/${id}.jsonl`)) return `${root}/${d}/${id}.jsonl`;
+  return findCodex(id);
+}
+// The app this chat runs in, so the new chat opens in the same account and not in the default app.
+function ownApp(app) {
+  const want = app === 'codex' ? 'ChatGPT' : 'Claude';
+  for (let pid = $.NSProcessInfo.processInfo.processIdentifier, i = 0; pid > 1 && i < 15; i += 1) {
+    const m = /^\s*(\d+)\s+(.*)$/.exec(sh('/bin/ps', ['-o', 'ppid=,comm=', '-p', String(pid)])); if (!m) return '';
+    if (m[2].endsWith(`.app/Contents/MacOS/${want}`)) return m[2].slice(0, -`/Contents/MacOS/${want}`.length);
+    pid = Number(m[1]);
+  }
+  return '';
+}
 function carryOn(log, draft, tail) {
   const path = findLog(log); if (!path || !exists(path)) throw new Error('chat log not found');
   const chat = readChat(lines(path, 4e6, 3e7)); if (!chat.turns.length) throw new Error('nothing to carry over yet');
@@ -167,8 +183,8 @@ function carryOn(log, draft, tail) {
   save(out, h.text);
   if (tail !== undefined) return { out, text: h.text };
   const url = opener(chat.app, folder, h.title, out, h.text.length, draft);
-  if (!env('MODEL_PILOT_NO_OPEN')) sh('/usr/bin/open', [url]);
-  return { out, url, tokens: Math.round(h.text.length / 4) };
+  const own = ownApp(chat.app); if (!env('MODEL_PILOT_NO_OPEN')) sh('/usr/bin/open', own ? ['-a', own, url] : [url]);
+  return { out, url, app: own, tokens: Math.round(h.text.length / 4) };
 }
 function hook() {
   if (exists(DIR + '/off')) return '';
